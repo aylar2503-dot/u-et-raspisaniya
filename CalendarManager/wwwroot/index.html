@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalendarManager - учет событий и встреч</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>CalendarManager</h1>
+        <p>Учет событий и встреч в личном календаре</p>
+    </header>
+    <main class="container">
+        <section id="authSection" class="card">
+            <h2>Регистрация</h2>
+            <div class="form-grid">
+                <input id="registerUsername" type="text" placeholder="Имя пользователя">
+                <input id="registerEmail" type="email" placeholder="Email">
+                <input id="registerPassword" type="password" placeholder="Пароль">
+            </div>
+            <button onclick="registerUser()">Зарегистрироваться</button>
+            <hr>
+            <h2>Вход</h2>
+            <div class="form-grid">
+                <input id="loginEmail" type="email" placeholder="Email">
+                <input id="loginPassword" type="password" placeholder="Пароль">
+            </div>
+            <button onclick="loginUser()">Войти</button>
+        </section>
+        <section id="calendarSection" class="card hidden">
+            <div class="top-row">
+                <div>
+                    <h2>Мои события</h2>
+                    <p id="currentUserText" class="muted"></p>
+                </div>
+                <button class="secondary" onclick="logout()">Выйти</button>
+            </div>
+            <div id="message" class="message"></div>
+            <h3>Создание события</h3>
+            <div class="form-grid">
+                <input id="eventTitle" type="text" placeholder="Название события">
+                <input id="eventDescription" type="text" placeholder="Описание">
+                <input id="eventStart" type="datetime-local">
+                <input id="eventEnd" type="datetime-local">
+                <input id="eventLocation" type="text" placeholder="Место проведения">
+                <select id="eventType">
+                    <option value="1">Встреча</option>
+                    <option value="2">Задача</option>
+                    <option value="3">Напоминание</option>
+                    <option value="4">Личное событие</option>
+                </select>
+                <select id="eventStatus">
+                    <option value="1">Запланировано</option>
+                    <option value="2">Завершено</option>
+                    <option value="3">Отменено</option>
+                </select>
+                <select id="eventRecurrence">
+                    <option value="0">Без повторения</option>
+                    <option value="1">Каждый день</option>
+                    <option value="2">Каждую неделю</option>
+                    <option value="3">Каждый месяц</option>
+                </select>
+                <input id="reminderMinutes" type="number" placeholder="За сколько минут напомнить" value="30">
+                <input id="participantName" type="text" placeholder="Имя участника">
+                <input id="participantEmail" type="email" placeholder="Email участника">
+            </div>
+            <label class="checkbox-row">
+                <input id="reminderEnabled" type="checkbox" checked>
+                Включить напоминание
+            </label>
+            <button onclick="createCalendarEvent()">Создать событие</button>
+            <hr>
+            <div class="top-row">
+                <h3>Список событий</h3>
+                <button onclick="loadEvents()">Обновить список</button>
+            </div>
+            <div class="form-grid">
+                <input id="searchText" type="text" placeholder="Поиск по названию или описанию">
+                <button onclick="searchEvents()">Найти</button>
+                <input id="searchDate" type="date">
+                <button onclick="loadEventsByDate()">Найти по дате</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Начало</th>
+                            <th>Окончание</th>
+                            <th>Место</th>
+                            <th>Тип</th>
+                            <th>Статус</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

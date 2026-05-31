@@ -1,0 +1,6 @@
+@CalendarManager_HostAddress = http://localhost:5171
+
+GET {{CalendarManager_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

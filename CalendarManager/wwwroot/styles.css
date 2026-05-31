@@ -1,0 +1,139 @@
+﻿* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #1f2937;
+}
+.header {
+    background: #1f2937;
+    color: white;
+    padding: 24px;
+    text-align: center;
+}
+.header h1 {
+    margin: 0 0 8px;
+}
+.header p {
+    margin: 0;
+    color: #d1d5db;
+}
+.container {
+    max-width: 1150px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    margin-bottom: 24px;
+}
+.hidden {
+    display: none;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+}
+input,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 4px 0;
+}
+button:hover {
+    background: #1d4ed8;
+}
+button.secondary {
+    background: #64748b;
+}
+button.danger {
+    background: #dc2626;
+}
+button.danger:hover {
+    background: #b91c1c;
+}
+hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 24px 0;
+}
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 14px;
+}
+.checkbox-row input {
+    width: auto;
+}
+.message {
+    margin: 14px 0;
+    font-weight: bold;
+}
+.message.success {
+    color: #15803d;
+}
+.message.error {
+    color: #dc2626;
+}
+.muted {
+    color: #64748b;
+    margin: 4px 0 0;
+}
+.table-wrapper {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+th,
+td {
+    border: 1px solid #e5e7eb;
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+th {
+    background: #f8fafc;
+}
+.empty {
+    text-align: center;
+    color: #64748b;
+    padding: 18px;
+}
+@media (max-width: 760px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .top-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
